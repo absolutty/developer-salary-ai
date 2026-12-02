@@ -32,4 +32,19 @@ For model prediction, use the index items listed in the dictionary and estimate 
 
 Run `python3 src/audit_sample.py` to print the country counts as CSV. To compare them with the version in Git, run `python3 src/audit_sample.py | diff - docs/sample-counts.csv` in a POSIX shell. An empty diff means the counts match.
 
+## Visualize the study sample
+
+![Six stages from the four-country survey sample to the employment comparison](docs/figures/sample-selection.png)
+
+![Full-time employee and freelancer counts by country among respondents eligible for RQ3](docs/figures/employment-by-country.png)
+
+The first figure shows nested samples. Of the 1,023 developers eligible for the current-use comparison, 689 currently use AI and 649 have the three product-index inputs. The employment comparison includes 512 of these 649 developers. The second figure shows how many respondents each country contributes to that comparison. Only five freelancers in Hungary qualify.
+
+Both figures use the absolute counts in [the audit table](docs/sample-counts.csv). To regenerate them in PyCharm, run **3. plot sample** using the project interpreter. On a fresh checkout, install Matplotlib in that interpreter first. The terminal equivalent is:
+
+```sh
+python3 -m pip install "matplotlib>=3.7,<4"
+python3 src/plot_sample.py
+```
+
 The source is the Stack Overflow Developer Survey 2024. The bundled responses and the derived analytic dataset are available under the Open Database License (ODbL) 1.0. [Pinned source files](https://github.com/StackExchange/Survey/tree/ff9aef06f3eb182b4b3767a8ad4da1a5bd63abb0/packages/archive/2024) · [Survey methodology](https://survey.stackoverflow.co/2024/methodology) · [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)
